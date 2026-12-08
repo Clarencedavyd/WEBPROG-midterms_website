@@ -1,123 +1,169 @@
 
 (function () {
 
+    "use strict";
+
     var root = document.documentElement;
 
-    // Theme settings
+    // =========================
+    // THEME SETTINGS
+    // =========================
+
     try {
-        var savedTheme = localStorage.getItem('theme');
+        var savedTheme = localStorage.getItem("theme");
 
         if (savedTheme) {
-            root.setAttribute('data-theme', savedTheme);
+            root.setAttribute("data-theme", savedTheme);
         }
-    } catch (e) {}
+    } catch (e) {
+        console.log("Theme storage is unavailable.");
+    }
 
     // Dark and light mode button
-    document.getElementById('theme').addEventListener('click', function () {
+    var themeButton = document.getElementById("theme");
 
-        var dark =
-            root.getAttribute('data-theme') === 'dark' ||
-            (
-                !root.getAttribute('data-theme') &&
-                matchMedia('(prefers-color-scheme: dark)').matches
+    if (themeButton) {
+
+        themeButton.addEventListener("click", function () {
+
+            var currentTheme = root.getAttribute("data-theme");
+
+            var dark = currentTheme === "dark" ||
+                (
+                    !currentTheme &&
+                    window.matchMedia("(prefers-color-scheme: dark)").matches
+                );
+
+            var nextTheme = dark ? "light" : "dark";
+
+            root.setAttribute("data-theme", nextTheme);
+
+            try {
+                localStorage.setItem("theme", nextTheme);
+            } catch (e) {
+                console.log("Unable to save theme.");
+            }
+
+        });
+
+    }
+
+    // =========================
+    // MOBILE NAVIGATION
+    // =========================
+
+    var nav = document.getElementById("nav");
+    var menu = document.getElementById("menu");
+
+    if (nav && menu) {
+
+        menu.addEventListener("click", function () {
+
+            var isOpen = nav.classList.toggle("open");
+
+            menu.setAttribute("aria-expanded", isOpen);
+
+            menu.setAttribute(
+                "aria-label",
+                isOpen ? "Close menu" : "Open menu"
             );
 
-        var next = dark ? 'light' : 'dark';
-
-        root.setAttribute('data-theme', next);
-
-        try {
-            localStorage.setItem('theme', next);
-        } catch (e) {}
-
-    });
-
-    // Mobile navigation
-    var nav = document.getElementById('nav');
-    var menu = document.getElementById('menu');
-
-    menu.addEventListener('click', function () {
-
-        var open = nav.classList.toggle('open');
-
-        menu.setAttribute('aria-expanded', open);
-
-    });
-
-    // Close navigation after clicking a link
-    nav.addEventListener('click', function (e) {
-
-        if (e.target.tagName === 'A') {
-
-            nav.classList.remove('open');
-
-            menu.setAttribute('aria-expanded', 'false');
-
-        }
-
-    });
-
-    // Automatically update the footer year
-    document.getElementById('yr').textContent =
-        new Date().getFullYear();
-
-    // Gallery image handling
-    document.querySelectorAll('.gallery img').forEach(function (img) {
-
-        img.addEventListener('error', function () {
-            img.style.display = 'none';
         });
 
-        img.addEventListener('load', function () {
+        // Close navigation after clicking a link
+        nav.addEventListener("click", function (e) {
 
-            var placeholder = img.previousElementSibling;
+            if (e.target.closest("a")) {
 
-            if (placeholder) {
-                placeholder.style.display = 'none';
+                nav.classList.remove("open");
+
+                menu.setAttribute("aria-expanded", "false");
+
+                menu.setAttribute("aria-label", "Open menu");
+
             }
 
         });
 
-        // Handle images that have already loaded
-        if (img.complete && img.naturalWidth > 0) {
+    }
 
-            var placeholder = img.previousElementSibling;
+    // =========================
+    // AUTOMATIC FOOTER YEAR
+    // =========================
 
-            if (placeholder) {
-                placeholder.style.display = 'none';
-            }
+    var year = document.getElementById("yr");
 
-        }
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+    // =========================
+    // GALLERY IMAGE HANDLING
+    // =========================
+
+    var galleryImages = document.querySelectorAll(".gallery img");
+
+    galleryImages.forEach(function (img) {
+
+        img.addEventListener("error", function () {
+
+            console.warn("Unable to load image:", img.src);
+
+            img.classList.add("image-error");
+
+            img.alt = "Image could not be loaded";
+
+        });
+
+        img.addEventListener("load", function () {
+
+            img.classList.remove("image-error");
+
+        });
 
     });
 
-    // Name decoding animation
-    var h = document.getElementById('name');
-    var t = h.textContent;
+    // =========================
+    // NAME DECODING ANIMATION
+    // =========================
 
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var nameHeading = document.getElementById("name");
 
-        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&';
+    if (
+        nameHeading &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
 
-        var i = 0;
+        var originalName = nameHeading.textContent;
 
-        var id = setInterval(function () {
+        var characters = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&";
 
-            h.textContent = t.split('').map(function (c, k) {
+        var index = 0;
 
-                return c === ' ' || k < i
-                    ? c
-                    : chars[Math.floor(Math.random() * chars.length)];
+        var animation = setInterval(function () {
 
-            }).join('');
+            nameHeading.textContent = originalName
+                .split("")
+                .map(function (character, position) {
 
-            i += 1;
+                    if (character === " " || position < index) {
+                        return character;
+                    }
 
-            if (i > t.length) {
+                    return characters[
+                        Math.floor(Math.random() * characters.length)
+                    ];
 
-                clearInterval(id);
+                })
+                .join("");
 
-                h.textContent = t;
+            index++;
+
+            if (index > originalName.length) {
+
+                clearInterval(animation);
+
+                nameHeading.textContent = originalName;
 
             }
 
