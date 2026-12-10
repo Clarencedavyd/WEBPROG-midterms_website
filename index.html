@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,29 +6,22 @@
 
     <title>Clarence Davyd Ocampo | Personal Profile</title>
 
-    <meta name="description" content="Personal profile of Clarence Davyd Ocampo, BS Computer Science student specializing in Cybersecurity and Forensics at Asia Pacific College.">
+    <meta name="description" content="Personal profile of Clarence Davyd Ocampo, BS Computer Science (Cybersecurity and Forensics) student at Asia Pacific College.">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DotGothic16&family=Young+Serif&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- External CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <header class="top">
-    <div class="wrap bar">
-
+    <div class="wrap">
         <a class="brand" href="#top">Clarence Ocampo</a>
 
-        <nav id="nav" aria-label="Main navigation">
+        <nav aria-label="Main">
             <ul>
                 <li><a href="#about">About</a></li>
                 <li><a href="#education">Education</a></li>
@@ -41,364 +33,190 @@
             </ul>
         </nav>
 
-        <div class="tools">
-            <button class="btn-ic" id="theme" type="button"
-                aria-label="Switch between light and dark theme">◐</button>
-
-            <button class="btn-ic" id="menu" type="button"
-                aria-label="Open menu" aria-expanded="false"
-                aria-controls="nav">☰</button>
-        </div>
-
+        <button id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
     </div>
 </header>
 
 <main id="top">
 
-    <!-- Hero Section -->
     <div class="hero">
-        <div class="wrap hero-grid">
-
+        <div class="wrap">
             <div>
-                <p class="role">Cybersecurity and Forensics student</p>
-
                 <h1 id="name">Clarence Davyd Ocampo</h1>
 
                 <p class="lead">
-                    I'm a Computer Science student who builds websites
-                    and databases, and I'm learning how to protect
-                    systems and trace what happened when something
-                    goes wrong.
+                    I’m a Computer Science student who builds websites and databases, and I’m learning how to protect systems and trace what happened when something goes wrong.
                 </p>
 
-                <div class="cta">
-                    <a class="btn main" href="#experience">See my work</a>
-                    <a class="btn alt" href="#contact">Get in touch</a>
-                </div>
+                <dl class="facts">
+                    <dt>School</dt>
+                    <dd>Asia Pacific College</dd>
+                    <dt>Course</dt>
+                    <dd>BS Computer Science, Cybersecurity and Forensics</dd>
+                    <dt>Using</dt>
+                    <dd>HTML/CSS, MySQL, Kali Linux, AWS</dd>
+                    <dt>Based in</dt>
+                    <dd>Philippines</dd>
+                </dl>
             </div>
 
-            <aside class="tag" aria-label="Quick facts">
-                <dl>
-                    <div>
-                        <dt>School</dt>
-                        <dd>Asia Pacific College (APC)</dd>
-                    </div>
-
-                    <div>
-                        <dt>Course</dt>
-                        <dd>BS Computer Science, Cybersecurity and Forensics</dd>
-                    </div>
-
-                    <div>
-                        <dt>Working with</dt>
-                        <dd>HTML/CSS, MySQL, Kali Linux, AWS</dd>
-                    </div>
-
-                    <div>
-                        <dt>Based in</dt>
-                        <dd>Philippines</dd>
-                    </div>
-                </dl>
-            </aside>
-
+            <figure class="shot">
+                <div class="pic" data-stamp="2/4">
+                    <img src="photo2.jpg" alt="Clarence before graduation">
+                </div>
+                <figcaption>Before graduation</figcaption>
+            </figure>
         </div>
     </div>
 
-    <!-- About -->
     <section id="about">
         <div class="wrap">
             <h2>About me</h2>
 
             <p>
-                Hi, I'm Clarence. I like understanding how things
-                work underneath, whether that's a web page, a
-                database schema, or a file with something hidden
-                inside it.
+                Hi, I’m Clarence. I like finding out how things work underneath, whether that’s a web page, a database schema, or a file with something hidden inside it.
             </p>
 
             <p>
-                I have experience with programming and web
-                development, and I'm building a solid base in
-                cybersecurity concepts. My goal is to be someone
-                who can both build software and secure it.
+                I already have some programming and web development experience, and I’m building up my cybersecurity basics. I want to be able to build software and also secure it.
             </p>
         </div>
     </section>
 
-    <!-- Education -->
     <section id="education">
         <div class="wrap">
             <h2>Education</h2>
 
-            <ul class="tl">
-                <li>
-                    <h3>Asia Pacific College</h3>
-
-                    <p class="meta">
-                        BS Computer Science, specialization in
-                        Cybersecurity and Forensics (BSCSSF)
-                    </p>
-
-                    <p>
-                        Coursework covers databases, information
-                        security, and web development.
-                    </p>
-                </li>
-            </ul>
+            <h3>Asia Pacific College</h3>
+            <p class="edu">
+                BS Computer Science, specialization in Cybersecurity and Forensics (BSCSSF). My classes so far cover databases, information security, and web development.
+            </p>
         </div>
     </section>
 
-    <!-- Experience -->
     <section id="experience">
         <div class="wrap">
             <h2>IT experience</h2>
 
-            <p>
-                Hands-on work from my courses, each one a small
-                step toward a bigger toolkit.
-            </p>
+            <p>Projects from my classes so far.</p>
 
-            <div class="cols">
+            <ul class="log">
+                <li>
+                    <h3>Circle, a social media database</h3>
+                    <p>Designed a 3NF entity relationship diagram with a business rule for every relationship, then built it in MySQL Workbench.</p>
+                    <p class="tools">MySQL, ERD, 3NF</p>
+                </li>
 
-                <article class="card proj">
-                    <h3>Circle: social media database</h3>
-                    <p>
-                        Designed a 3NF entity relationship diagram
-                        with business rules for every relationship,
-                        then built it in MySQL Workbench.
-                    </p>
-                    <ul class="chips">
-                        <li>MySQL</li>
-                        <li>ERD</li>
-                        <li>3NF</li>
-                    </ul>
-                </article>
-
-                <article class="card proj">
+                <li>
                     <h3>Netflix dataset normalization</h3>
-                    <p>
-                        Converted a flat dataset into third normal
-                        form, with an EER diagram and a working
-                        schema as proof.
-                    </p>
-                    <ul class="chips">
-                        <li>MySQL Workbench</li>
-                        <li>Normalization</li>
-                    </ul>
-                </article>
+                    <p>Took a flat Netflix dataset and converted it to third normal form, with an EER diagram and a working schema as proof.</p>
+                    <p class="tools">MySQL Workbench, normalization</p>
+                </li>
 
-                <article class="card proj">
+                <li>
                     <h3>Steganography challenge</h3>
-                    <p>
-                        Extracted a hidden flag from an image using
-                        tools on Kali Linux.
-                    </p>
-                    <ul class="chips">
-                        <li>Kali Linux</li>
-                        <li>Forensics</li>
-                    </ul>
-                </article>
+                    <p>Pulled a hidden flag out of an image using tools on Kali Linux.</p>
+                    <p class="tools">Kali Linux, forensics</p>
+                </li>
 
-                <article class="card proj">
+                <li>
                     <h3>AWS cost estimate</h3>
-                    <p>
-                        Priced a streaming data setup with Kinesis,
-                        S3, and Redshift in the AWS Pricing Calculator.
-                    </p>
-                    <ul class="chips">
-                        <li>AWS</li>
-                        <li>Cloud costing</li>
-                    </ul>
-                </article>
+                    <p>Priced out a streaming data setup with Kinesis, S3, and Redshift in the AWS Pricing Calculator.</p>
+                    <p class="tools">AWS</p>
+                </li>
 
-                <article class="card proj">
+                <li>
                     <h3>Restaurant database design</h3>
-                    <p>
-                        Worked with a group to map data needs for
-                        orders, menu, inventory, suppliers, and branches.
-                    </p>
-                    <ul class="chips">
-                        <li>Database design</li>
-                        <li>Teamwork</li>
-                    </ul>
-                </article>
+                    <p>Worked with a group to map what a restaurant needs to store: orders, menu, inventory, suppliers, and branches.</p>
+                    <p class="tools">Database design, group work</p>
+                </li>
 
-                <article class="card proj">
+                <li>
                     <h3>Voter guide website</h3>
-                    <p>
-                        Researched Philippine candidates and presented
-                        their offices, promises, and track records
-                        on a website.
-                    </p>
-                    <ul class="chips">
-                        <li>Web development</li>
-                        <li>Research</li>
-                    </ul>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Interests -->
-    <section id="interests">
-        <div class="wrap">
-            <h2>Hobbies and interests</h2>
-
-            <div class="cols">
-
-                <div class="card">
-                    <h3>Puzzles and hidden things</h3>
-                    <p>
-                        Capture-the-flag style challenges and anything
-                        that rewards patience.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>Building for the web</h3>
-                    <p>
-                        Turning a blank file into a page people
-                        can open and use.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>Playing video games</h3>
-                    <p>
-                        Music, games, sports, or anything else
-                        that fits you.
-                    </p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Goals -->
-    <section id="goals">
-        <div class="wrap">
-            <h2>Goals</h2>
-
-            <ul class="tl">
-                <li>
-                    <h3>Short term</h3>
-                    <p>
-                        Get comfortable with databases, Linux tools,
-                        and writing clean, responsive web pages.
-                    </p>
-                </li>
-
-                <li>
-                    <h3>Mid term</h3>
-                    <p>
-                        Join cybersecurity competitions and earn
-                        an entry-level security certification.
-                    </p>
-                </li>
-
-                <li>
-                    <h3>Long term</h3>
-                    <p>
-                        Work as a security or digital forensics
-                        professional who also understands how
-                        software is built.
-                    </p>
+                    <p>Researched Philippine candidates and put their offices, promises, and track records on a website.</p>
+                    <p class="tools">Web development, research</p>
                 </li>
             </ul>
         </div>
     </section>
 
-    <!-- Gallery -->
+    <section id="interests">
+        <div class="wrap plain">
+            <h2>Hobbies and interests</h2>
+
+            <p><strong>Puzzles and hidden things.</strong> I like capture-the-flag style challenges and anything that rewards patience.</p>
+
+            <p><strong>Building for the web.</strong> There’s something good about turning a blank file into a page people can open.</p>
+
+            <p><strong>Video games.</strong> My way of unwinding.</p>
+        </div>
+    </section>
+
+    <section id="goals">
+        <div class="wrap plain">
+            <h2>Goals</h2>
+
+            <p><strong>Now.</strong> Get comfortable with databases, Linux tools, and writing clean, responsive web pages.</p>
+
+            <p><strong>Next.</strong> Join cybersecurity competitions and earn an entry-level security certification.</p>
+
+            <p><strong>Later.</strong> Work as a security or digital forensics professional who also understands how software is built.</p>
+        </div>
+    </section>
+
     <section id="gallery">
         <div class="wrap">
             <h2>Picture gallery</h2>
 
-            <p>
-                Random photos from my life, each one a small story.
-            </p>
+            <p>Random photos from my life.</p>
 
             <div class="gallery">
-
-                <figure>
-                    <img src="photo1.jpg"
-                        alt="Me on my sister's digicam in China"
-                        loading="lazy">
-
-                    <figcaption>
-                        me on my sister's digicam when we went to China
-                    </figcaption>
+                <figure class="shot">
+                    <div class="pic" data-stamp="1/4">
+                        <img src="photo1.jpg" alt="Clarence photographed on his sister’s digicam in China" loading="lazy">
+                    </div>
+                    <figcaption>Me, on my sister’s digicam when we went to China</figcaption>
                 </figure>
 
-                <figure>
-                    <img src="photo2.jpg"
-                        alt="Me before graduation"
-                        loading="lazy">
-
-                    <figcaption>
-                        me before graduation
-                    </figcaption>
+                <figure class="shot">
+                    <div class="pic" data-stamp="2/4">
+                        <img src="photo2.jpg" alt="Clarence before graduation" loading="lazy">
+                    </div>
+                    <figcaption>Before graduation</figcaption>
                 </figure>
 
-                <figure>
-                    <img src="photo3.jpg"
-                        alt="Nighttime city view"
-                        loading="lazy">
-
-                    <figcaption>
-                        i really enjoyed the view here
-                    </figcaption>
+                <figure class="shot">
+                    <div class="pic" data-stamp="3/4">
+                        <img src="photo3.jpg" alt="A view Clarence enjoyed" loading="lazy">
+                    </div>
+                    <figcaption>I really enjoyed the view here</figcaption>
                 </figure>
 
-                <figure>
-                    <img src="photo4.jpg"
-                        alt="Me with my sister"
-                        loading="lazy">
-
-                    <figcaption>
-                        me with my sister
-                    </figcaption>
+                <figure class="shot">
+                    <div class="pic" data-stamp="4/4">
+                        <img src="photo4.jpg" alt="Clarence with his sister" loading="lazy">
+                    </div>
+                    <figcaption>Me with my sister</figcaption>
                 </figure>
-
             </div>
         </div>
     </section>
 
-    <!-- Contact -->
     <section id="contact">
         <div class="wrap">
             <h2>Contact</h2>
 
-            <p>
-                Want to work together or just talk tech? Reach out.
-            </p>
+            <p>Want to work together or just talk tech? Reach out.</p>
 
             <div class="contact">
-                <a class="btn main"
-                    href="mailto:your.email@example.com">
-                    Email me
-                </a>
-
-                <a class="btn alt"
-                    href="https://github.com/Clarencedavyd"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    GitHub
-                </a>
+                <a href="mailto:your.email@example.com">Email me</a>
+                <a href="https://github.com/Clarencedavyd" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
         </div>
     </section>
 
 </main>
 
-<!-- Footer -->
-<footer>
-    <div class="wrap">
-        <p>&copy; <span id="yr"></span> Clarence Davyd Ocampo. All rights reserved.</p>
-    </div>
-</footer>
-
-<!-- External JavaScript -->
 <script src="script.js"></script>
 
 </body>
