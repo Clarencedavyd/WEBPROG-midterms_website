@@ -1,48 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-    <title>Clarence Davyd Ocampo | Personal Profile</title>
-
-    <meta name="description" content="Personal profile of Clarence Davyd Ocampo, BS Computer Science (Cybersecurity and Forensics) student at Asia Pacific College.">
-
+    <title>Home | Clarence Davyd Ocampo</title>
+    <meta name="description" content="Personal profile site of Clarence Davyd Ocampo, a BS Computer Science (Cybersecurity and Forensics) student at Asia Pacific College.">
+    <meta name="theme-color" content="#0f0f1a">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=Instrument+Sans:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-<a class="skip" href="#top">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
     <div class="wrap">
-        <a class="brand" href="#top">Clarence Ocampo</a>
-
-        <nav aria-label="Main">
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#interests">Interests</a></li>
-                <li><a href="#goals">Goals</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#guestbook">Guestbook</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#credits">Credits</a></li>
-            </ul>
-        </nav>
-
-        <button id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+        <a class="brand" href="index.html">Clarence Ocampo</a>
+        <nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="guestbook.html">Guestbook</a></li><li><a href="resources.html">Resources</a></li></ul></nav>
+        <div class="tools"><button id="music" type="button" aria-pressed="false">Music</button><button id="theme" type="button">Light / dark</button></div>
     </div>
 </header>
 
-<main id="top">
-
+<main id="main">
     <div class="hero">
         <div class="wrap">
             <div class="intro">
@@ -65,7 +46,7 @@
             </div>
 
             <div class="portrait">
-                <img src="photo2.jpg" alt="Clarence before graduation">
+                <img src="images/photo2.jpg" alt="Clarence before graduation">
             </div>
         </div>
     </div>
@@ -217,47 +198,25 @@
         </div>
     </section>
 
-    <section id="gallery">
+    <section id="explore">
         <div class="wrap">
-            <h2>Picture gallery</h2>
-
-            <p>Random photos from my life. Select a photo to see it larger.</p>
-
-            <!-- Vue.js mounts the photo-gallery component here. This plain HTML shows only if Vue can't load. -->
-            <div id="gallery-app">
-                <div class="gallery">
-                    <figure class="shot">
-                        <div class="pic s-arch">
-                            <img src="photo1.jpg" alt="Clarence photographed on his sister’s digicam in China" loading="lazy">
-                        </div>
-                        <figcaption>Me, on my sister’s digicam when we went to China</figcaption>
-                    </figure>
-
-                    <figure class="shot">
-                        <div class="pic s-circle">
-                            <img src="photo2.jpg" alt="Clarence before graduation" loading="lazy">
-                        </div>
-                        <figcaption>Before graduation</figcaption>
-                    </figure>
-
-                    <figure class="shot">
-                        <div class="pic s-hex">
-                            <img src="photo3.jpg" alt="A view Clarence enjoyed" loading="lazy">
-                        </div>
-                        <figcaption>I really enjoyed the view here</figcaption>
-                    </figure>
-
-                    <figure class="shot">
-                        <div class="pic s-blob">
-                            <img src="photo4.jpg" alt="Clarence with his sister" loading="lazy">
-                        </div>
-                        <figcaption>Me with my sister</figcaption>
-                    </figure>
+            <h2>Explore the site</h2>
+            <div class="cols">
+                <div>
+                    <h3>Gallery</h3>
+                    <p>Photos from my life, filtered by category. <a href="gallery.html">Open the gallery</a></p>
+                </div>
+                <div>
+                    <h3>Guestbook</h3>
+                    <p>Rate the site, answer one survey question and leave a comment. <a href="guestbook.html">Sign the guestbook</a></p>
+                </div>
+                <div>
+                    <h3>Resources</h3>
+                    <p>Every source, credit and AI note for this site. <a href="resources.html">See the credits</a></p>
                 </div>
             </div>
         </div>
     </section>
-
 
     <section id="contact">
         <div class="wrap">
@@ -273,24 +232,14 @@
             </div>
         </div>
     </section>
-<section id="guestbook">
-        <div class="wrap">
-            <h2>Guestbook</h2>
-
-            <p>Leave a short message and tell me how you know me.</p>
-
-            <!-- Vue.js mounts the guest-book component here. -->
-            <div id="guestbook-app">
-                <p>The guestbook needs JavaScript to run.</p>
-            </div>
-        </div>
-    </section>
-
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
-<script src="script.js"></script>
-<script src="vue-components.js"></script>
+<footer class="foot">
+    <div class="wrap">
+        <p>&copy; 2026 Clarence Davyd Ocampo | Midterm Project | <a href="resources.html">Credits</a></p>
+    </div>
+</footer>
 
+<script src="js/app.js"></script>
 </body>
 </html>

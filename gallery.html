@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Gallery | Clarence Davyd Ocampo</title>
+    <meta name="description" content="Personal profile site of Clarence Davyd Ocampo, a BS Computer Science (Cybersecurity and Forensics) student at Asia Pacific College.">
+    <meta name="theme-color" content="#0f0f1a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=Instrument+Sans:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="index.html">Clarence Ocampo</a>
+        <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="gallery.html" aria-current="page">Gallery</a></li><li><a href="guestbook.html">Guestbook</a></li><li><a href="resources.html">Resources</a></li></ul></nav>
+        <div class="tools"><button id="music" type="button" aria-pressed="false">Music</button><button id="theme" type="button">Light / dark</button></div>
+    </div>
+</header>
+
+<main id="main">
+    <div class="hero page-hero">
+        <div class="wrap">
+            <h1>Picture gallery</h1>
+            <p class="lead">Random photos from my life.</p>
+        </div>
+    </div>
+
+    <section id="gallery">
+        <div class="wrap">
+            <h2>Photos</h2>
+            <p>Pick a category, then select a photo to see it larger. Press Esc to close the viewer.</p>
+
+            <!-- Vue.js mounts the photo-gallery component here. This plain HTML shows only if Vue can't load. -->
+            <div id="gallery-app">
+                <div class="gallery">
+                    <figure class="shot">
+                        <div class="pic s-arch"><img src="images/photo1.jpg" alt="Clarence in sunglasses on a boardwalk, with a city skyline and bridge behind him" loading="lazy"></div>
+                        <figcaption>Me, on my sister’s digicam when we went to China</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <div class="pic s-circle"><img src="images/photo2.jpg" alt="Clarence in his school uniform, sitting on a curb before graduation" loading="lazy"></div>
+                        <figcaption>Before graduation</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <div class="pic s-hex"><img src="images/photo3.jpg" alt="A rainy night on a lit walkway by the water, with a person holding an umbrella and a tall building ahead" loading="lazy"></div>
+                        <figcaption>I really enjoyed the view here</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <div class="pic s-blob"><img src="images/photo4.jpg" alt="Clarence with his sister, taking a selfie" loading="lazy"></div>
+                        <figcaption>Me with my sister</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="foot">
+    <div class="wrap">
+        <p>&copy; 2026 Clarence Davyd Ocampo | Midterm Project | <a href="resources.html">Credits</a></p>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/vue-components.js"></script>
+</body>
+</html>

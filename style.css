@@ -1,43 +1,37 @@
-:root {
-    --bg: #f6f4fb;
-    --panel: #ebe7f7;
-    --ink: #1a1433;
-    --muted: #5d5578;
-    --line: #d3cbe8;
-    --accent: #5a30e0;
-    --visited: #7b2fa0;
-    --active: #b45309;
-    --on-accent: #ffffff;
-    --sun: #ffb23e;
+/* Moonchess night theme: navy sky, cyan glow, pink accent. Dark is the default. */
+:root,
+:root[data-theme="dark"] {
+    --bg: #0f0f1a;
+    --bg2: #16213e;
+    --panel: rgba(22, 33, 62, .55);
+    --ink: #eaeaea;
+    --muted: #a9b4cf;
+    --line: rgba(0, 212, 255, .3);
+    --accent: #00d4ff;
+    --visited: #c9a7ff;
+    --active: #ff4d6d;
+    --on-accent: #0f0f1a;
+    --sun: #ff4d6d;
+    --glow: rgba(0, 212, 255, .55);
 
     --head: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
     --body: "Instrument Sans", system-ui, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --bg: #120d22;
-        --panel: #1a1330;
-        --ink: #efeaff;
-        --muted: #aea3cc;
-        --line: #352b55;
-        --accent: #a98bff;
-        --visited: #d4a5f5;
-        --active: #ffb23e;
-        --on-accent: #120d22;
-    }
-}
-
-:root[data-theme="dark"] {
-    --bg: #120d22;
-    --panel: #1a1330;
-    --ink: #efeaff;
-    --muted: #aea3cc;
-    --line: #352b55;
-    --accent: #a98bff;
-    --visited: #d4a5f5;
-    --active: #ffb23e;
-    --on-accent: #120d22;
+/* Light "moonlight" version, chosen with the Light / dark button */
+:root[data-theme="light"] {
+    --bg: #eaf2fb;
+    --bg2: #fafcff;
+    --panel: rgba(255, 255, 255, .7);
+    --ink: #12182e;
+    --muted: #46506d;
+    --line: #b4c6e0;
+    --accent: #005f84;
+    --visited: #7a2a8c;
+    --active: #c4002f;
+    --on-accent: #ffffff;
+    --sun: #e0305a;
+    --glow: rgba(0, 95, 132, .35);
 }
 
 * { box-sizing: border-box; }
@@ -433,7 +427,7 @@ button.pic:focus-visible img { transform: scale(1.08); }
     padding-top: calc(1rem + env(safe-area-inset-top, 0px));
     padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
-    background: rgb(12 8 26 / .9);
+    background: rgba(12, 8, 26, .9);
 }
 
 .lightbox-inner {
@@ -681,10 +675,156 @@ button.pic:focus-visible img { transform: scale(1.08); }
 
 @media print {
     body { background: #fff; color: #000; font-size: 11pt; }
-    .top, .skip, #theme, .lightbox, .gb-form, .gb-del, .contact { display: none; }
+    .top, .skip, #theme, .lightbox, .gb-form, .gb-del, .contact, .filters { display: none; }
     section { padding: 1rem 0; break-inside: avoid; }
     section:nth-of-type(even)::before { display: none; }
     .hero .wrap, section .wrap { display: block; }
     .gallery { grid-template-columns: repeat(4, 1fr); }
     a { color: #000; }
+}
+
+/* ===== Multi-page additions ===== */
+
+/* Current page in the menu */
+nav a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+
+/* Title block on inner pages (no portrait) */
+.page-hero { padding: 1.5rem 0 1rem; }
+.page-hero .wrap { display: block; }
+.page-hero h1 { font-size: clamp(2rem, 7vw, 3.5rem); margin-bottom: 1rem; }
+.page-hero .lead { margin-bottom: 0; }
+
+/* Shapes for the headings of the new sections */
+#explore h2::before { border-radius: 50% 50% 0 50%; }
+#websites h2::before { clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%); }
+#images h2::before { border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%; background: var(--sun); }
+#research h2::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+#ai h2::before { border-radius: 4px 50% 4px 50%; background: var(--sun); }
+
+/* Home page: links under each "explore" column */
+.cols p a { font-weight: 600; }
+
+/* Gallery filter buttons */
+.filters { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 .8rem; }
+.filters button {
+    min-height: 44px;
+    color: var(--ink);
+    background: none;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: .2rem 1.1rem;
+    cursor: pointer;
+}
+.filters button:hover { background: var(--ink); color: var(--bg); }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.gallery-count { color: var(--muted); font-size: .95rem; margin: 0; }
+
+/* Survey: rating radios */
+.gb-rate { border: 2px solid var(--ink); border-radius: 12px; padding: .3rem .9rem .8rem; margin: 1.2rem 0 0; }
+.gb-rate legend { font-weight: 600; padding: 0 .4rem; }
+.gb-star { display: inline-flex; align-items: center; margin-right: 1rem; }
+.gb-form .gb-rate input { display: inline-block; width: 1.3rem; height: 1.3rem; margin: 0 .3rem 0 0; accent-color: var(--accent); }
+.gb-form .gb-rate label { display: inline-block; margin: 0; padding: .6rem 0; }
+.gb-hint { color: var(--muted); font-size: .95rem; margin: 0; }
+.gb-summary { font-weight: 600; }
+
+/* Footer */
+.foot { padding: 2rem 0 calc(2rem + env(safe-area-inset-bottom, 0px)); border-top: 2px solid var(--line); color: var(--muted); font-size: .95rem; }
+.foot p { margin: 0; max-width: none; }
+.foot a:link { color: var(--accent); }
+.foot a:visited { color: var(--visited); }
+.foot a:hover { color: var(--ink); }
+.foot a:active { color: var(--active); }
+
+
+/* ===== Moonchess atmosphere ===== */
+
+body { background: radial-gradient(circle at top, var(--bg2), var(--bg) 75%) fixed var(--bg); }
+
+/* Floating particles (created by js/app.js) */
+.stars { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.particle {
+    position: absolute;
+    top: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    opacity: 0;
+    animation: floatUp linear infinite;
+}
+.particle.pink { background: var(--sun); box-shadow: 0 0 8px var(--sun); }
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 0; }
+    20% { opacity: .8; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Glass header with a crescent moon */
+.top { background: var(--panel); border-bottom: 1px solid var(--line); padding-bottom: .2rem; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.brand::before {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-right: .55rem;
+    border-radius: 50%;
+    box-shadow: inset -.38em -.08em 0 0 var(--accent), 0 0 12px var(--glow);
+    transform: rotate(-20deg);
+    vertical-align: -.12em;
+}
+
+.tools { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+#music {
+    font-size: .95rem;
+    color: var(--ink);
+    background: none;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: .2rem 1rem;
+    cursor: pointer;
+}
+#music:hover { background: var(--ink); color: var(--bg); }
+#music[aria-pressed="true"],
+#music[aria-pressed="true"]:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 0 16px var(--glow); }
+
+/* Glow on titles, the hero moon and interactive things */
+h1 { text-shadow: 0 0 14px var(--glow), 0 0 42px var(--glow); }
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -4rem;
+    right: -6rem;
+    width: min(30rem, 85vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--glow), transparent 70%);
+    pointer-events: none;
+}
+.portrait::before { box-shadow: 0 0 44px var(--glow); }
+.portrait img { box-shadow: 0 0 30px var(--glow); border: 1px solid var(--line); }
+.courses, .gb-form, .gb-rate { background: var(--panel); }
+.courses { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.gb-form { padding: 1rem 1.2rem 1.4rem; border: 1px solid var(--line); border-radius: 12px; }
+.shot .pic img { transition: transform .3s ease; }
+button.pic:hover img { transform: scale(1.08); }
+#theme:hover, #music:hover, .filters button:hover, .lightbox-controls button:hover,
+.contact a:hover, .gb-form button[type="submit"]:hover { box-shadow: 0 0 20px var(--glow); }
+
+/* One page-load moment, like the game's cells fading in */
+main { animation: fadeIn .6s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    main { animation: none; }
+    .shot .pic img { transition: none; }
+}
+
+@media print {
+    .stars, #music { display: none; }
 }
