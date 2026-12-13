@@ -10,6 +10,7 @@
 
     /* ---------- Component 1: photo-gallery ---------- */
 
+    // The viewer is teleported to <body> so no section can paint over it.
     var PhotoGallery = {
         data: function () {
             return {
@@ -91,6 +92,7 @@
                     </figure>
                 </div>
 
+                <teleport to="body">
                 <div class="lightbox" v-if="photo" role="dialog" aria-modal="true"
                      aria-label="Photo viewer" @click.self="close">
                     <div class="lightbox-inner">
@@ -104,6 +106,7 @@
                         </div>
                     </div>
                 </div>
+                </teleport>
             </div>
         `
     };
