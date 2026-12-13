@@ -1,4 +1,4 @@
-// Vue.js 3 components: photo gallery (gallery.html) and survey + guestbook (guestbook.html).
+// Vue.js 3 components: photo gallery + memory collection (gallery.html) and survey + guestbook (guestbook.html).
 // Vue is loaded from cdnjs in each page, so there is no build step.
 
 (function () {
@@ -228,6 +228,63 @@
         `
     };
 
+    /* ---------- Component 3: world-gallery (scrollable collage, photos 5-23) ---------- */
+
+    var WorldGallery = {
+        data: function () {
+            // Edit the title and description for each photo here.
+            // Keys are the photo numbers (5 to 23). Any photo you leave out gets a placeholder.
+            var info = {
+                5:  { title: 'turtle pan',  description: 'sponti trip on Manila' },
+                6:  { title: 'im sorry for being lifeless',  description: 'my bad gang' },
+                7:  { title: 'italian foodies',  description: 'nothing to say ' },
+                8:  { title: 'casino practice',  description: 'blackjack and poker practice' },
+                9:  { title: 'no classes',  description: 'rassel tigil hinay sa bisyo' },
+                10: { title: 'jed busog', description: 'random roadtrip moment' },
+                11: { title: 'sleepover in DH', description: 'breakfast (akala mo may trabaho na eh)' },
+                12: { title: 'bouldering', description: 'lowkey larping' },
+                13: { title: 'Bwisita', description: 'random sleepover moment' },
+                14: { title: 'clean up', description: 'almost fell in the murky water' },
+                15: { title: 'hk moment', description: '那次季候風 吹得那樣空 彷彿世上一切 也將消失所蹤' },
+                16: { title: 'hangover in sala', description: 'yet another day of regret' },
+                17: { title: 'drink?', description: 'he vommited on my room :<' },
+                18: { title: 'Taipei 101', description: 'i aint bougie enough' },
+                19: { title: 'vortex', description: 'changi airport' },
+                20: { title: 'sweet tooth cravings', description: 'i like sweets' },
+                21: { title: 'noisy seatmate', description: 'lock in for research' },
+                22: { title: 'that aint me', description: 'whoa' },
+                23: { title: 'capybara', description: 'taipei capybara' }
+            };
+
+            var list = [];
+            for (var n = 5; n <= 23; n++) {
+                var d = info[n] || {};
+                list.push({
+                    num: n,
+                    src: 'images/photo' + n + '.jpg',
+                    alt: d.alt || ('Photo ' + n),
+                    title: d.title || ('Photo ' + n),
+                    description: d.description || ('Write the story, memory or location for photo ' + n + ' here.')
+                });
+            }
+            return { photos: list };
+        },
+        methods: {
+            hide: function (event) { event.target.style.visibility = 'hidden'; }
+        },
+        template: `
+            <div class="world-collage-scroll" tabindex="0" role="region" aria-label="Scrollable photo collage, photos 5 to 23">
+                <figure class="world-item" v-for="p in photos" :key="p.num">
+                    <img :src="p.src" :alt="p.alt" loading="lazy" @error="hide">
+                    <figcaption>
+                        <h4>{{ p.title }}</h4>
+                        <p>{{ p.description }}</p>
+                    </figcaption>
+                </figure>
+            </div>
+        `
+    };
+
     /* ---------- Mount each component where its page has a mount point ---------- */
 
     function mount(selector, tag, component) {
@@ -241,5 +298,6 @@
 
     mount('#gallery-app', 'photo-gallery', PhotoGallery);
     mount('#guestbook-app', 'guest-book', GuestBook);
+    mount('#world-app', 'world-gallery', WorldGallery);
 
 })();
