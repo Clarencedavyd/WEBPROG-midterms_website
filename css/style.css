@@ -828,3 +828,407 @@ main { animation: fadeIn .6s ease; }
 @media print {
     .stars, #music { display: none; }
 }
+
+/* ---------- 3D Coverflow Carousel (Photos 5–23) ---------- */
+
+.world-carousel {
+    margin-top: 4rem;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    overflow: hidden;
+}
+
+.world-kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 0.35rem;
+}
+
+.world-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 0.4rem;
+}
+
+.world-title em {
+    font-style: italic;
+    font-weight: 500;
+}
+
+.world-sub {
+    font-size: 0.9rem;
+    opacity: 0.75;
+    margin: 0 0 2rem;
+}
+
+.world-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    perspective: 1100px;
+    margin: 0 auto 1.75rem;
+    max-width: 1100px;
+}
+
+.world-card {
+    position: relative;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #161625;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    flex-shrink: 0;
+}
+
+.world-card.is-active {
+    width: min(380px, 72vw);
+    aspect-ratio: 4 / 3;
+    z-index: 2;
+    transform: translateZ(0);
+}
+
+.world-card.is-prev,
+.world-card.is-next {
+    width: min(310px, 42vw);
+    aspect-ratio: 4 / 3;
+    opacity: 0.85;
+}
+
+.world-card.is-prev {
+    transform: rotateY(22deg) scale(0.92);
+}
+
+.world-card.is-next {
+    transform: rotateY(-22deg) scale(0.92);
+}
+
+.world-card:hover {
+    opacity: 1;
+}
+
+.world-bg {
+    position: absolute;
+    inset: -16px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(18px) brightness(0.75);
+    transform: scale(1.1);
+}
+
+.world-card img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.world-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.world-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.world-btn:hover {
+    transform: scale(1.08);
+}
+
+.world-counter {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    opacity: 0.8;
+}
+
+.world-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+}
+
+.world-dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.3;
+    cursor: pointer;
+    transition: width 0.25s ease, opacity 0.25s ease;
+}
+
+.world-dot.is-active {
+    width: 22px;
+    opacity: 1;
+}
+
+.world-hint {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin: 0;
+}
+
+@media (max-width: 720px) {
+    .world-card.is-prev,
+    .world-card.is-next {
+        display: none;
+    }
+}
+
+.world-stage {
+    cursor: grab;
+    user-select: none;
+}
+
+.world-stage.is-dragging,
+.world-stage.is-dragging .world-card {
+    cursor: grabbing;
+}
+/* ---------- Scrollable Collage & Photos 5–23 Description ---------- */
+
+#gallery .gallery.collage-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 1.75rem;
+    padding: 1.5rem 0.5rem 2rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+    align-items: center;
+}
+
+#gallery .gallery.collage-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+#gallery .gallery.collage-scroll::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 999px;
+}
+
+#gallery .gallery.collage-scroll .shot {
+    flex: 0 0 clamp(220px, 28vw, 290px);
+    scroll-snap-align: start;
+    transition: transform 0.25s ease;
+}
+
+/* Staggered collage vertical offsets & slight tilts */
+#gallery .gallery.collage-scroll .shot:nth-child(odd) {
+    transform: translateY(-10px) rotate(-1.5deg);
+}
+
+#gallery .gallery.collage-scroll .shot:nth-child(even) {
+    transform: translateY(14px) rotate(1.5deg);
+}
+
+#gallery .gallery.collage-scroll .shot:hover {
+    transform: translateY(0) rotate(0deg) scale(1.02);
+}
+
+/* ==========================
+   PHOTOS 5-23 COLLAGE GALLERY
+========================== */
+
+.world-gallery-section{
+    margin-top:4rem;
+}
+
+.world-kicker{
+    font-size:.75rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    opacity:.7;
+    margin-bottom:.4rem;
+}
+
+.world-title{
+    font-family:var(--head);
+    font-size:clamp(2rem,4vw,3rem);
+    margin-bottom:.5rem;
+}
+
+.world-sub{
+    color:var(--muted);
+    margin-bottom:2rem;
+}
+
+/* Scrollable Gallery */
+
+.world-collage-scroll{
+    display:flex;
+    overflow-x:auto;
+    gap:1.5rem;
+    padding:1rem;
+    scroll-snap-type:x mandatory;
+
+    scrollbar-width:thin;
+    scrollbar-color:var(--accent) transparent;
+}
+
+.world-collage-scroll::-webkit-scrollbar{
+    height:10px;
+}
+
+.world-collage-scroll::-webkit-scrollbar-thumb{
+    background:var(--accent);
+    border-radius:999px;
+}
+
+/* Collage Cards */
+
+.world-item{
+    flex:0 0 280px;
+
+    background:var(--panel);
+    border:1px solid var(--line);
+
+    border-radius:18px;
+    overflow:hidden;
+
+    scroll-snap-align:start;
+
+    backdrop-filter:blur(8px);
+
+    transition:transform .3s ease;
+}
+
+/* random collage effect */
+
+.world-item:nth-child(odd){
+    transform:rotate(-2deg) translateY(-8px);
+}
+
+.world-item:nth-child(even){
+    transform:rotate(2deg) translateY(10px);
+}
+
+.world-item:nth-child(3n){
+    transform:rotate(-1deg) translateY(18px);
+}
+
+.world-item:hover{
+    transform:rotate(0deg) scale(1.03);
+}
+
+/* Images */
+
+.world-item img{
+    width:100%;
+    height:260px;
+    display:block;
+    object-fit:cover;
+}
+
+/* Description */
+
+.world-item figcaption{
+    padding:1rem;
+}
+
+.world-item h4{
+    margin:0 0 .5rem;
+    color:var(--accent);
+    font-family:var(--head);
+}
+
+.world-item p{
+    margin:0;
+    font-size:.95rem;
+    color:var(--muted);
+    line-height:1.6;
+}
+
+/* Mobile */
+
+@media (max-width:600px){
+
+    .world-item{
+        flex:0 0 240px;
+    }
+
+    .world-item img{
+        height:220px;
+    }
+
+}
+/* ===== Paste at the VERY END of your style.css (after everything else) ===== */
+/* Fixes the photos 5-23 strip so it scrolls, and styles its buttons. */
+
+/* THE BUG: on screens 900px and wider, "section .wrap" is a grid whose second
+   column is 1fr. A 1fr column grows to fit its content, so the 19 photos stretched
+   the page wider than the screen (and body hides that overflow) instead of scrolling.
+   minmax(0, 1fr) lets the column stay screen-sized so the strip scrolls inside it. */
+#memories .wrap,
+#world-app,
+.world-wrap {
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (min-width: 900px) {
+    section .wrap { grid-template-columns: 15rem minmax(0, 1fr); }
+
+    /* Same layout as the first gallery: heading + intro on top, strip full width below */
+    #memories .wrap > h2 { grid-row: 1; }
+    #memories .wrap > p { grid-row: 1; margin-bottom: 0; }
+    #memories .wrap > #world-app { grid-column: 1 / -1; grid-row: 2; margin-top: 1.5rem; }
+}
+
+#memories h2::before { border-radius: 50% 50% 0 50%; background: var(--sun); }
+
+/* Previous / Next buttons */
+.world-controls { display: flex; gap: .6rem; margin: 0 0 .5rem; }
+.world-controls button {
+    min-height: 44px;
+    color: var(--ink);
+    background: none;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: .2rem 1.1rem;
+    cursor: pointer;
+}
+.world-controls button:hover { background: var(--ink); color: var(--bg); box-shadow: 0 0 20px var(--glow); }
+
+/* The strip: always scrollable, room for the tilted cards, drag with a mouse */
+.world-collage-scroll {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    padding: 2rem 1rem 2.25rem;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+}
+.world-collage-scroll.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.world-collage-scroll:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .world-item { transition: none; }
+}

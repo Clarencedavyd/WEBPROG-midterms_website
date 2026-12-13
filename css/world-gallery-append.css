@@ -1,0 +1,60 @@
+/* ===== Append this to the END of your existing css/style.css ===== */
+/* ---------- Scrollable collage, photos 5-23 ---------- */
+.world-kicker {
+    margin: 0 0 .25rem;
+    font-size: .85rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .7;
+}
+
+.world-collage-scroll {
+    display: grid;
+    grid-auto-flow: column;              /* grows sideways, so it scrolls horizontally */
+    grid-template-rows: repeat(2, auto); /* two rows = collage feel */
+    grid-auto-columns: clamp(200px, 26vw, 280px);
+    gap: 1rem;
+    align-items: start;
+    overflow-x: auto;
+    padding: .5rem .25rem 1.25rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+.world-item {
+    margin: 0;
+    scroll-snap-align: start;
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(128, 128, 160, .14);
+    border: 1px solid rgba(128, 128, 160, .3);
+    transition: transform .2s ease;
+}
+.world-item:hover { transform: translateY(-3px); }
+
+.world-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    aspect-ratio: 4 / 5;
+    background: rgba(128, 128, 160, .25);
+}
+
+/* Varied photo shapes make it read as a collage */
+.world-item:nth-child(4n+1) img { aspect-ratio: 3 / 4; }
+.world-item:nth-child(4n+2) img { aspect-ratio: 1 / 1; }
+.world-item:nth-child(4n+3) img { aspect-ratio: 4 / 3; }
+.world-item:nth-child(4n)   img { aspect-ratio: 4 / 5; }
+
+/* Description sits below each photo */
+.world-item figcaption { padding: .75rem .9rem 1rem; }
+.world-item h4 { margin: 0 0 .25rem; font-size: 1rem; }
+.world-item p  { margin: 0; font-size: .9rem; line-height: 1.45; opacity: .85; }
+
+.world-collage-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .world-item { transition: none; }
+}
