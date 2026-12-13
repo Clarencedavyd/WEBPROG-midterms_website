@@ -10,12 +10,14 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=Instrument+Sans:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
+<a class="skip" href="#top">Skip to content</a>
 
 <header class="top">
     <div class="wrap">
@@ -29,7 +31,9 @@
                 <li><a href="#interests">Interests</a></li>
                 <li><a href="#goals">Goals</a></li>
                 <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#guestbook">Guestbook</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li><a href="#credits">Credits</a></li>
             </ul>
         </nav>
 
@@ -54,7 +58,7 @@
                     <dt>Course</dt>
                     <dd>BS Computer Science, Cybersecurity and Forensics</dd>
                     <dt>Using</dt>
-                    <dd>HTML/CSS, MySQL, Kali Linux, AWS</dd>
+                    <dd>HTML/CSS, JavaScript, Vue.js, MySQL, Kali Linux, AWS</dd>
                     <dt>Based in</dt>
                     <dd>Philippines</dd>
                 </dl>
@@ -88,6 +92,36 @@
             <p class="edu">
                 BS Computer Science, specialization in Cybersecurity and Forensics (BSCSSF). My classes so far cover databases, information security, and web development.
             </p>
+
+            <div class="table-wrap">
+                <table class="courses">
+                    <caption>What my classes have covered so far</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Area</th>
+                            <th scope="col">What I did</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Databases</th>
+                            <td>ERDs, third normal form, MySQL Workbench</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Information security</th>
+                            <td>Steganography and forensics tools on Kali Linux</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Web development</th>
+                            <td>HTML, CSS, JavaScript, Vue.js, GitHub Pages</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Cloud</th>
+                            <td>AWS IAM and the AWS Pricing Calculator</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </section>
 
@@ -187,36 +221,52 @@
         <div class="wrap">
             <h2>Picture gallery</h2>
 
-            <p>Random photos from my life.</p>
+            <p>Random photos from my life. Select a photo to see it larger.</p>
 
-            <div class="gallery">
-                <figure class="shot">
-                    <div class="pic s-arch">
-                        <img src="photo1.jpg" alt="Clarence photographed on his sister’s digicam in China" loading="lazy">
-                    </div>
-                    <figcaption>Me, on my sister’s digicam when we went to China</figcaption>
-                </figure>
+            <!-- Vue.js mounts the photo-gallery component here. This plain HTML shows only if Vue can't load. -->
+            <div id="gallery-app">
+                <div class="gallery">
+                    <figure class="shot">
+                        <div class="pic s-arch">
+                            <img src="photo1.jpg" alt="Clarence photographed on his sister’s digicam in China" loading="lazy">
+                        </div>
+                        <figcaption>Me, on my sister’s digicam when we went to China</figcaption>
+                    </figure>
 
-                <figure class="shot">
-                    <div class="pic s-circle">
-                        <img src="photo2.jpg" alt="Clarence before graduation" loading="lazy">
-                    </div>
-                    <figcaption>Before graduation</figcaption>
-                </figure>
+                    <figure class="shot">
+                        <div class="pic s-circle">
+                            <img src="photo2.jpg" alt="Clarence before graduation" loading="lazy">
+                        </div>
+                        <figcaption>Before graduation</figcaption>
+                    </figure>
 
-                <figure class="shot">
-                    <div class="pic s-hex">
-                        <img src="photo3.jpg" alt="A view Clarence enjoyed" loading="lazy">
-                    </div>
-                    <figcaption>I really enjoyed the view here</figcaption>
-                </figure>
+                    <figure class="shot">
+                        <div class="pic s-hex">
+                            <img src="photo3.jpg" alt="A view Clarence enjoyed" loading="lazy">
+                        </div>
+                        <figcaption>I really enjoyed the view here</figcaption>
+                    </figure>
 
-                <figure class="shot">
-                    <div class="pic s-blob">
-                        <img src="photo4.jpg" alt="Clarence with his sister" loading="lazy">
-                    </div>
-                    <figcaption>Me with my sister</figcaption>
-                </figure>
+                    <figure class="shot">
+                        <div class="pic s-blob">
+                            <img src="photo4.jpg" alt="Clarence with his sister" loading="lazy">
+                        </div>
+                        <figcaption>Me with my sister</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="guestbook">
+        <div class="wrap">
+            <h2>Guestbook</h2>
+
+            <p>Leave a short message and tell me how you know me.</p>
+
+            <!-- Vue.js mounts the guest-book component here. -->
+            <div id="guestbook-app">
+                <p>The guestbook needs JavaScript to run.</p>
             </div>
         </div>
     </section>
@@ -236,9 +286,27 @@
         </div>
     </section>
 
+    <section id="credits">
+        <div class="wrap">
+            <h2>Credits and resources</h2>
+
+            <ul class="credits">
+                <li>Fonts: Bricolage Grotesque and Instrument Sans from <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts</a>, used under the SIL Open Font License.</li>
+                <li>Framework: <a href="https://vuejs.org/" target="_blank" rel="noopener noreferrer">Vue.js 3</a> (MIT license), loaded from <a href="https://www.jsdelivr.com/" target="_blank" rel="noopener noreferrer">jsDelivr</a>. I used the <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue guide</a> to build the gallery and guestbook components.</li>
+                <li>CSS and browser references: <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a> for clip-path, border-radius, and localStorage.</li>
+                <li>Validation: <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C Markup Validation Service</a> and <a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener noreferrer">W3C CSS Validation Service</a>.</li>
+                <li>Photos: my own and my family’s. The project descriptions come from my own class activities at Asia Pacific College.</li>
+                <!-- TODO: add the share link to your Claude chat as another list item here, for example: <li>AI chat: <a href="PASTE-LINK">link</a></li> -->
+                <li>AI assistance: Claude by Anthropic helped me write and revise this site’s HTML, CSS, and JavaScript, including the Vue.js components. I reviewed and tested the code.</li>
+            </ul>
+        </div>
+    </section>
+
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
 <script src="script.js"></script>
+<script src="vue-components.js"></script>
 
 </body>
 </html>
